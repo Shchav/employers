@@ -8,9 +8,9 @@ import EmployersAddForm from '../employers-add-form/employers-add-form';
 function App() {
 
     const data = [
-        { name: 'John C.', salary: 800, increase: false },
-        { name: 'Alex M.', salary: 3000, increase: true },
-        { name: 'Carl W.', salary: 15000, increase: true }
+        { name: 'John C.', salary: 800, increase: false, id: 1 },
+        { name: 'Alex M.', salary: 3000, increase: true, id: 2 },
+        { name: 'Carl W.', salary: 15000, increase: true, id: 3 }
     ]
     return (
         <div className="app">
