@@ -33,7 +33,7 @@ class EmployersListItem extends Component {
 
         return (
             <li className={classNames}>
-                <span span className="list-group-item-label"
+                <span className="list-group-item-label"
                     onClick={this.onFavorite}
                 >{name}</span>
                 <input type="text" className="list-group-item-input" defaultValue={`${salary}$`} />

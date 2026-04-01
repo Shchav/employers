@@ -1,3 +1,4 @@
+import { v4 as uuidv4 } from 'uuid';
 import { Component } from 'react';
 
 import './app.css';
@@ -12,9 +13,9 @@ class App extends Component {
         super(props)
         this.state = {
             data: [
-                { name: 'John C.', salary: 800, increase: false, id: 1 },
-                { name: 'Alex M.', salary: 3000, increase: true, id: 2 },
-                { name: 'Carl W.', salary: 15000, increase: true, id: 3 }
+                { name: 'John C.', salary: 800, increase: false, id: uuidv4() },
+                { name: 'Alex M.', salary: 3000, increase: true, id: uuidv4() },
+                { name: 'Carl W.', salary: 15000, increase: true, id: uuidv4() }
             ]
         }
     }
@@ -23,6 +24,14 @@ class App extends Component {
         this.setState(({ data }) => {
             return {
                 data: data.filter(item => item.id !== id)
+            }
+        })
+    }
+
+    addItem = (newEmployer) => {
+        this.setState(({ data }) => {
+            return {
+                data: [...data, { ...newEmployer, increase: false, id: uuidv4() }]
             }
         })
     }
@@ -38,7 +47,9 @@ class App extends Component {
                 <EmployeesList
                     data={this.state.data}
                     onDelete={this.deleteItem} />
-                <EmployersAddForm />
+                <EmployersAddForm
+                    onAdd={this.addItem}
+                />
             </div>
         )
     }

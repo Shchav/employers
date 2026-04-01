@@ -16,6 +16,11 @@ class EmployersAddForm extends Component {
         })
     }
 
+    onAddEmployer = (e) => {
+        e.preventDefault();
+        this.props.onAdd(this.state);
+    }
+
     render() {
         const { name, salary } = this.state;
 
@@ -38,7 +43,9 @@ class EmployersAddForm extends Component {
                         onChange={this.onValueChange} />
 
                     <button type="submit"
-                        className="btn btn-outline-light">Добавить</button>
+                        className="btn btn-outline-light"
+                        onClick={this.onAddEmployer}>
+                        Добавить</button>
                 </form>
             </div>
         )
