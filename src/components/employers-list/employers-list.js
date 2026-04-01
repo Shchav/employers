@@ -13,7 +13,6 @@ const EmployersList = ({ data, onDelete, onToggleProp }) => {
                 {...itemProps}
                 onDelete={() => onDelete(id)}
                 onToggleProp={(e) => { onToggleProp(id, e.currentTarget.getAttribute('data-toggle')) }} />
-
         )
     })
 
