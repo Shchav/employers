@@ -18,6 +18,10 @@ class EmployersAddForm extends Component {
 
     onAddEmployer = (e) => {
         e.preventDefault();
+        // console.log(this.state.name.length, );
+
+        if (this.state.name.length < 3 || !!!this.state.salary)
+            return;
         this.props.onAdd(this.state);
     }
 
